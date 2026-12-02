@@ -1,0 +1,1355 @@
+<!doctype html>
+<html lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1020">
+<meta name="description" content="MOHA PC AI ANALYZER — multilingual PC hardware and game compatibility analyzer.">
+<title>MOHA PC AI ANALYZER — Ultimate Edition</title>
+<style>
+:root{--bg:#080d19;--panel:#111a2b;--panel2:#0d1524;--line:#263650;--text:#edf4ff;--muted:#9babc3;--blue:#23a7f2;--green:#20bd83;--orange:#e99a3c}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#12304c 0,transparent 35%),var(--bg);color:var(--text);font-family:Inter,"Segoe UI",Arial,sans-serif;line-height:1.65}
+.wrap{width:min(1120px,calc(100% - 32px));margin:auto}header{padding:46px 0 24px}.top{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}.brand{display:flex;gap:14px;align-items:center}.logo{width:52px;height:52px;border-radius:15px;background:linear-gradient(135deg,#1689d4,#21c18b);display:grid;place-items:center;font-weight:900;font-size:19px;box-shadow:0 10px 35px #0879bb44}h1{font-size:clamp(25px,5vw,42px);line-height:1.15;margin:0;letter-spacing:-1px}.tag{color:#79caff;font-size:12px;font-weight:700;letter-spacing:1.5px;margin-top:7px}select{background:var(--panel);border:1px solid var(--line);color:var(--text);padding:10px 13px;border-radius:10px;font-size:14px}.hero{padding:26px 28px;border:1px solid #28425e;background:linear-gradient(135deg,#12243a,#101a2c 65%,#102a2b);border-radius:20px;margin:16px 0 22px}.hero p{color:#c5d5e9;margin:0;font-size:17px;max-width:760px}.chips{display:flex;gap:9px;flex-wrap:wrap;margin-top:17px}.chip{border:1px solid #2c4965;border-radius:99px;padding:5px 11px;color:#a9dfff;font-size:12px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.card{background:linear-gradient(180deg,var(--panel),#0e1726);border:1px solid var(--line);border-radius:17px;padding:22px;margin-bottom:18px;min-width:0}h2{font-size:19px;margin:0 0 14px}h3{font-size:16px;margin:18px 0 8px}.muted{color:var(--muted)}ol{padding-inline-start:23px;margin:0}li{padding:4px 0}.warning{border-inline-start:3px solid var(--orange);background:#3a2918aa;padding:13px 15px;border-radius:9px;color:#ffe0b6;margin-top:15px;font-size:14px}.note{border-inline-start:3px solid var(--blue);background:#112c42aa;padding:13px 15px;border-radius:9px;color:#c5e7ff;margin-top:12px;font-size:14px}.actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:12px 0 15px}button,.linkbtn{border:0;border-radius:11px;padding:12px 18px;font-weight:800;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-size:14px}.primary{background:linear-gradient(135deg,#138bd3,#16a8bd);color:white;box-shadow:0 8px 25px #0b8dc044}.secondary{background:#1a2940;border:1px solid #344965;color:#dceaff}button:active{transform:translateY(1px)}.codebox{position:relative;border:1px solid #263a54;border-radius:13px;overflow:hidden;background:#070c15}.codehead{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:#101b2c;border-bottom:1px solid #263a54;color:#9fb4cf;font-size:12px}pre{margin:0;padding:16px;max-height:560px;overflow:auto;color:#c9f2d8;font:12px/1.55 Consolas,"Courier New",monospace;white-space:pre;tab-size:4}.full{grid-column:1/-1}footer{text-align:center;color:#73849d;font-size:12px;padding:24px 0 40px}@media(max-width:760px){.grid{grid-template-columns:1fr}.full{grid-column:auto}header{padding-top:26px}.hero{padding:20px}pre{font-size:11px;max-height:460px}}
+
+/* Lightweight motion: subtle entrance and hover feedback */
+@keyframes mohaFadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@keyframes mohaGlow{0%,100%{box-shadow:0 8px 26px #0879bb33}50%{box-shadow:0 8px 32px #20bd8350}}
+header,.hero,.card{animation:mohaFadeUp .55s ease both}
+.hero{animation-delay:.08s}
+.card:nth-child(1){animation-delay:.12s}
+.card:nth-child(2){animation-delay:.19s}
+.card:nth-child(3){animation-delay:.26s}
+.logo{animation:mohaGlow 5s ease-in-out infinite}
+.card{transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease}
+.card:hover{transform:translateY(-3px);border-color:#39709b;box-shadow:0 12px 28px #0003}
+button,.linkbtn,select{transition:filter .18s ease,transform .18s ease}
+button:hover,.linkbtn:hover{filter:brightness(1.12);transform:translateY(-1px)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+
+/* MOHA motion system — CSS only, lightweight and responsive */
+body{background-image:radial-gradient(circle at 12% 8%,#12436a66 0,transparent 28%),radial-gradient(circle at 88% 22%,#11634a44 0,transparent 26%),linear-gradient(125deg,#080d19,#0b1424 48%,#08131b);background-size:140% 140%;animation:ambientDrift 22s ease-in-out infinite alternate}
+@keyframes ambientDrift{0%{background-position:0% 0%,100% 10%,0% 50%}100%{background-position:20% 30%,80% 0%,100% 50%}}
+.logo{position:relative;isolation:isolate;animation:logoPulse 4s ease-in-out infinite,logoTilt 9s ease-in-out infinite}
+.logo:after{content:"";position:absolute;inset:-5px;border:1px solid #3aa9e477;border-radius:19px;z-index:-1;animation:ringPulse 3.2s ease-out infinite}
+@keyframes logoPulse{0%,100%{filter:saturate(1);box-shadow:0 10px 30px #0879bb33}50%{filter:saturate(1.35);box-shadow:0 12px 38px #20bd8355}}
+@keyframes logoTilt{0%,90%,100%{transform:rotate(0)}94%{transform:rotate(-5deg)}97%{transform:rotate(5deg)}}
+@keyframes ringPulse{0%{transform:scale(.92);opacity:.7}100%{transform:scale(1.28);opacity:0}}
+.hero{position:relative;overflow:hidden;background:linear-gradient(115deg,#12243a,#101a2c 45%,#103b3b);background-size:220% 220%;animation:heroFlow 12s ease infinite,mohaFadeUp .7s ease both}
+.hero:after{content:"";position:absolute;top:-70%;left:-35%;width:24%;height:240%;transform:rotate(25deg);background:linear-gradient(90deg,transparent,#ffffff0c,transparent);animation:heroShine 8s ease-in-out infinite;pointer-events:none}
+@keyframes heroFlow{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+@keyframes heroShine{0%,55%{left:-40%}85%,100%{left:130%}}
+.chip{transition:transform .25s ease,border-color .25s ease,background .25s ease}
+.chip:hover{transform:translateY(-3px);border-color:#48b9ee;background:#18334b}
+.card{position:relative;overflow:hidden;transition:transform .28s cubic-bezier(.2,.8,.2,1),border-color .28s ease,box-shadow .28s ease}
+.card:before{content:"";position:absolute;inset:0 100% 0 0;background:linear-gradient(100deg,transparent,#54b9ee0a,transparent);pointer-events:none;transition:inset .65s ease}
+.card:hover:before{inset:0 -100% 0 0}
+.card:hover{transform:translateY(-5px);border-color:#3979a5;box-shadow:0 16px 36px #0005,0 0 22px #168bd015}
+.about-card{animation-delay:.22s}
+.about-heading{margin-bottom:8px}
+.section-kicker{display:inline-block;color:#63c5f4;font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase;margin-bottom:5px}
+.about-lead{color:#c7d7eb;max-width:850px;margin:0 0 20px}
+.about-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.about-tile{background:linear-gradient(145deg,#14243a,#101a29);border:1px solid #263d59;border-radius:14px;padding:17px 15px;min-width:0;transition:transform .3s ease,border-color .3s ease,box-shadow .3s ease;animation:tileEnter .65s both}
+.about-tile:nth-child(2){animation-delay:.1s}.about-tile:nth-child(3){animation-delay:.2s}.about-tile:nth-child(4){animation-delay:.3s}
+.about-tile:hover{transform:translateY(-6px) scale(1.015);border-color:#278fbd;box-shadow:0 12px 25px #0004}
+.about-icon{display:grid;place-items:center;width:36px;height:36px;border-radius:11px;background:#123c55;color:#72d0ff;font-size:22px;margin-bottom:9px;animation:iconBob 4s ease-in-out infinite}
+.about-tile:nth-child(2) .about-icon{animation-delay:.4s}.about-tile:nth-child(3) .about-icon{animation-delay:.8s}.about-tile:nth-child(4) .about-icon{animation-delay:1.2s}
+.about-tile h3,.about-bottom h3{margin:0 0 7px;font-size:15px}
+.about-tile p,.about-bottom p{margin:0;color:#9fb2ca;font-size:13px;line-height:1.7}
+.about-bottom{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.about-bottom>div{border-inline-start:2px solid #278fbd;padding:8px 14px;background:#10213788;border-radius:0 10px 10px 0}
+@keyframes tileEnter{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@keyframes iconBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+button{position:relative;overflow:hidden}
+button:after{content:"";position:absolute;top:-60%;left:-80%;width:45%;height:220%;transform:rotate(25deg);background:linear-gradient(90deg,transparent,#ffffff33,transparent);transition:left .55s ease}
+button:hover:after{left:140%}
+.primary{background-size:180% 180%;animation:buttonGradient 7s ease infinite}
+@keyframes buttonGradient{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+@media(max-width:850px){.about-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.about-grid,.about-bottom{grid-template-columns:1fr}.about-tile{padding:15px}}
+@media(prefers-reduced-motion:reduce){body{animation:none!important;background-position:center!important}.logo,.logo:after,.hero,.hero:after,.about-icon,.about-tile,.primary{animation:none!important}}
+
+</style>
+
+<style id="moha-instagram-style">
+.moha-instagram-link{display:inline-flex;align-items:center;gap:10px;padding:11px 16px;border:1px solid rgba(225,48,108,.42);border-radius:14px;color:inherit;text-decoration:none;background:linear-gradient(120deg,rgba(131,58,180,.13),rgba(225,48,108,.13),rgba(252,176,69,.13));transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+.moha-instagram-link:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(225,48,108,.2);border-color:rgba(225,48,108,.8)}
+.moha-instagram-link svg{width:23px;height:23px;flex:none}
+.moha-instagram-link span{font-weight:700}
+@media(prefers-reduced-motion:reduce){.moha-instagram-link{transition:none}.moha-instagram-link:hover{transform:none}}
+</style>
+
+</head>
+<body>
+<header class="wrap">
+ <div class="top">
+  <div class="brand"><div class="logo">M</div><div><h1 id="brandName">MOHA PC AI ANALYZER</h1><div class="tag" id="tagline"></div></div></div>
+  <label><span id="langLabel">اللغة</span> <select id="lang" aria-label="Language"><option value="ar">العربية</option><option value="en">English</option><option value="fr">Français</option><option value="pt">Português</option><option value="es">Español</option><option value="ru">Русский</option></select></label>
+ </div>
+ <section class="hero"><p id="intro"></p><div class="chips"><span class="chip">PowerShell 5.1+</span><span class="chip">Windows</span><span class="chip">Hardware scan</span><span class="chip">Game compatibility</span><span class="chip">AI report</span></div></section>
+</header>
+<main class="wrap">
+ <div class="grid">
+  <section class="card"><h2 id="stepsTitle"></h2><ol id="steps"></ol><div class="note" id="note"></div></section>
+
+  <section class="card full about-card" id="aboutProject">
+   <div class="about-heading"><span class="section-kicker" id="aboutKicker"></span><h2 id="aboutTitle"></h2></div>
+   <p class="about-lead" id="aboutLead"></p>
+   <div class="about-grid">
+    <article class="about-tile"><span class="about-icon">⌘</span><h3 id="aboutHardwareTitle"></h3><p id="aboutHardwareText"></p></article>
+    <article class="about-tile"><span class="about-icon">▦</span><h3 id="aboutGamesTitle"></h3><p id="aboutGamesText"></p></article>
+    <article class="about-tile"><span class="about-icon">◈</span><h3 id="aboutReportTitle"></h3><p id="aboutReportText"></p></article>
+    <article class="about-tile"><span class="about-icon">⇧</span><h3 id="aboutAiTitle"></h3><p id="aboutAiText"></p></article>
+   </div>
+   <div class="about-bottom"><div><h3 id="aboutWorkflowTitle"></h3><p id="aboutWorkflowText"></p></div><div><h3 id="aboutLimitsTitle"></h3><p id="aboutLimitsText"></p></div></div>
+  </section>
+  <section class="card full">
+   <div class="top"><h2 id="codeTitle"></h2><span class="muted" id="lineCount"></span></div>
+   <div class="actions"><button class="primary" id="copyBtn" type="button">⧉ <span id="copyText"></span></button><button class="secondary" id="selectBtn" type="button">Select code</button></div>
+   <div class="codebox"><div class="codehead"><span>MOHA_PC_AI_ANALYZER.ps1</span><span>UTF-8 · PowerShell 5.1+</span></div><pre id="code"># ==============================================================
+# MOHA PC AI ANALYZER - ULTIMATE EDITION
+# Windows PowerShell 5.1+
+# Hardware Scanner | Game Analyzer | AI Connect | Export
+# ==============================================================
+
+$ErrorActionPreference = &#x27;Stop&#x27;
+
+# ---------------- INITIALIZATION ----------------
+
+try {
+    Add-Type -AssemblyName System.Windows.Forms
+    Add-Type -AssemblyName System.Drawing
+    [Windows.Forms.Application]::EnableVisualStyles()
+}
+catch {
+    [Windows.Forms.MessageBox]::Show(
+        $_.Exception.Message,
+        &#x27;MOHA INITIALIZATION ERROR&#x27;
+    )
+    return
+}
+
+# ---------------- THEME ----------------
+
+$C = @{
+    Background = [Drawing.Color]::FromArgb(15,18,29)
+    Panel      = [Drawing.Color]::FromArgb(23,28,42)
+    Input      = [Drawing.Color]::FromArgb(10,14,24)
+    Blue       = [Drawing.Color]::FromArgb(0,145,225)
+    Green      = [Drawing.Color]::FromArgb(25,165,105)
+    Orange     = [Drawing.Color]::FromArgb(220,125,25)
+    White      = [Drawing.Color]::White
+    Gray       = [Drawing.Color]::FromArgb(155,165,185)
+    Border     = [Drawing.Color]::FromArgb(48,58,78)
+}
+
+$script:PCInfo = $null
+$script:GameResults = @()
+$script:FullReport = &#x27;&#x27;
+$script:ScanDate = $null
+
+# ---------------- GAME DATABASE ----------------
+# Name|Type|Free|RAM|CPU Score|GPU Tier|Genre|Indie
+
+$GameData = @&#x27;
+10 Second Ninja X|2D|0|2|4|0|Platformer|1
+140|2D|0|1|3|0|Platformer|1
+Age of Empires II (2000)|2D|0|1|3|0|Strategy|0
+Among Us|2D|0|1|3|0|Party|1
+Brawlhalla|2D|1|2|4|0|Fighting|0
+BioShock|3D|0|2|5|1|Shooter|0
+Celeste|2D|0|2|4|0|Platformer|1
+Command and Conquer Red Alert 2|2D|0|1|3|0|Strategy|0
+Counter-Strike 1.6|3D|0|1|3|0|Shooter|0
+Cuphead|2D|0|3|5|1|Action|1
+Don&#x27;t Starve|2D|0|2|4|0|Survival|1
+Fallout 3|3D|0|2|5|1|RPG|0
+Fallout New Vegas|3D|0|2|5|1|RPG|0
+FTL Faster Than Light|2D|0|1|3|0|Strategy|1
+Garry&#x27;s Mod|3D|0|2|5|1|Sandbox|0
+GTA III|3D|0|1|3|0|Action|0
+GTA Vice City|3D|0|1|3|0|Action|0
+GTA San Andreas|3D|0|1|3|0|Action|0
+GTA IV|3D|0|4|8|2|Action|0
+Half-Life|3D|0|1|3|0|Shooter|0
+Half-Life 2|3D|0|1|4|0|Shooter|0
+Hollow Knight|2D|0|4|5|0|Metroidvania|1
+Limbo|2D|0|2|4|0|Puzzle|1
+Max Payne|3D|0|1|3|0|Shooter|0
+Max Payne 2|3D|0|1|3|0|Shooter|0
+Minecraft Java|3D|0|4|4|0|Sandbox|0
+Mount and Blade Warband|3D|0|2|5|1|RPG|0
+Need for Speed Underground 2|3D|0|1|3|0|Racing|0
+Need for Speed Most Wanted 2005|3D|0|1|3|0|Racing|0
+Papers Please|2D|0|1|3|0|Puzzle|1
+Plants vs Zombies|2D|0|1|3|0|Strategy|0
+Portal|3D|0|1|4|0|Puzzle|0
+Portal 2|3D|0|2|5|1|Puzzle|0
+Prince of Persia Sands of Time|3D|0|1|3|0|Action|0
+Resident Evil 4 2005|3D|0|1|4|0|Horror|0
+Roblox|3D|1|2|4|0|Sandbox|0
+Skyrim 2011|3D|0|2|6|1|RPG|0
+Stardew Valley|2D|0|2|4|0|Farming|1
+Super Meat Boy|2D|0|1|3|0|Platformer|1
+Team Fortress 2|3D|1|2|5|1|Shooter|0
+Terraria|2D|0|2|3|0|Sandbox|1
+Undertale|2D|0|1|3|0|RPG|1
+Unturned|3D|1|2|5|0|Survival|1
+Vampire Survivors|2D|0|1|3|0|Roguelike|1
+Worms Armageddon|2D|0|1|3|0|Strategy|0
+Left 4 Dead|3D|0|2|5|1|Shooter|0
+Left 4 Dead 2|3D|0|2|5|1|Shooter|0
+Counter-Strike Source|3D|0|1|4|0|Shooter|0
+TrackMania Nations Forever|3D|1|1|3|0|Racing|0
+OpenTTD|2D|1|1|3|0|Simulation|1
+Cave Story|2D|1|1|3|0|Platformer|1
+Spelunky|2D|0|1|3|0|Platformer|1
+Hotline Miami|2D|0|1|4|0|Action|1
+Risk of Rain (2013)|2D|0|2|4|0|Roguelike|1
+FEZ|2D|0|2|4|0|Puzzle|1
+VVVVVV|2D|0|1|3|0|Platformer|1
+Jazz Jackrabbit 2|2D|0|1|3|0|Platformer|0
+Commandos Behind Enemy Lines|2D|0|1|3|0|Strategy|0
+Return to Castle Wolfenstein|3D|0|1|4|0|Shooter|0
+Quake III Arena|3D|0|1|4|0|Shooter|0
+Need for Speed Porsche Unleashed|3D|0|1|3|0|Racing|0
+FlatOut 2|3D|0|1|4|0|Racing|0
+The Binding of Isaac Rebirth|2D|0|2|4|0|Roguelike|1
+Hotline Miami 2|2D|0|2|5|0|Action|1
+&#x27;@
+
+# ---------------- PARSE DATABASE ----------------
+
+$script:GameDB = @(
+    foreach ($line in ($GameData -split &quot;`r?`n&quot;)) {
+        if ([string]::IsNullOrWhiteSpace($line)) { continue }
+
+        $p = $line.Split(&#x27;|&#x27;)
+
+        if ($p.Count -ne 8) { continue }
+
+        [PSCustomObject]@{
+            Name  = $p[0]
+            Kind  = $p[1]
+            Free  = ($p[2] -eq &#x27;1&#x27;)
+            RAM   = [double]$p[3]
+            CPU   = [double]$p[4]
+            GPU   = [int]$p[5]
+            Genre = $p[6]
+            Indie = ($p[7] -eq &#x27;1&#x27;)
+        }
+    }
+)
+
+# ---------------- HELPER FUNCTIONS ----------------
+
+function Show-Message {
+    param(
+        [string]$Message,
+        [string]$Title = &#x27;MOHA PC AI ANALYZER&#x27;
+    )
+
+    [void][Windows.Forms.MessageBox]::Show(
+        $Message,
+        $Title,
+        [Windows.Forms.MessageBoxButtons]::OK,
+        [Windows.Forms.MessageBoxIcon]::Information
+    )
+}
+
+function Set-ScanStatus {
+    param(
+        [string]$Message,
+        [int]$Value
+    )
+
+    $lblStatus.Text = $Message
+    $progressBar.Value = [Math]::Max(
+        0,
+        [Math]::Min(100,$Value)
+    )
+
+    [Windows.Forms.Application]::DoEvents()
+}
+
+function Get-MemoryType {
+    param($Code)
+
+    switch ([int]$Code) {
+        20 { return &#x27;DDR&#x27; }
+        21 { return &#x27;DDR2&#x27; }
+        24 { return &#x27;DDR3&#x27; }
+        26 { return &#x27;DDR4&#x27; }
+        34 { return &#x27;DDR5&#x27; }
+        default { return &#x27;Unknown&#x27; }
+    }
+}
+
+function Get-GPUTier {
+    param([string]$Name)
+
+    $n = $Name.ToUpperInvariant()
+
+    if ($n -match &#x27;RTX\s*(40|50)\d\d|RTX\s*30[6-9]0|RX\s*7\d\d\d|ARC\s*A7&#x27;) {
+        return 6
+    }
+
+    if ($n -match &#x27;RTX\s*(20[6-9]0|3050)|GTX\s*(1070|1080|1660)|RX\s*(5700|580|590)&#x27;) {
+        return 5
+    }
+
+    if ($n -match &#x27;GTX\s*(1060|1650|970|980)|RX\s*(470|480|570|580)&#x27;) {
+        return 4
+    }
+
+    if ($n -match &#x27;GTX\s*(1050|960|950|760|770|780|750)|RX\s*460|R9\s*2\d\d&#x27;) {
+        return 3
+    }
+
+    if ($n -match &#x27;GT\s*1030|GTX\s*(650|660|750|550|560)|GT\s*(740|640)|MX\s*\d{3}&#x27;) {
+        return 2
+    }
+
+    if ($n -match &#x27;INTEL.*HD GRAPHICS|UHD|IRIS|VEGA|RADEON.*GRAPHICS|GT\s*7[1-3]0&#x27;) {
+        return 1
+    }
+
+    return 0
+}
+
+# ---------------- HARDWARE SCANNER ----------------
+
+function Get-HardwareInformation {
+
+    $cpu = Get-CimInstance Win32_Processor |
+        Select-Object -First 1
+
+    $computer = Get-CimInstance Win32_ComputerSystem
+
+    $os = Get-CimInstance Win32_OperatingSystem
+
+    $board = Get-CimInstance Win32_BaseBoard |
+        Select-Object -First 1
+
+    $memory = @(Get-CimInstance Win32_PhysicalMemory)
+
+    $video = @(Get-CimInstance Win32_VideoController)
+
+    $disks = @(Get-CimInstance Win32_LogicalDisk |
+        Where-Object { $_.DriveType -eq 3 })
+
+    $physicalDisks = @()
+
+    try {
+        $physicalDisks = @(Get-PhysicalDisk -ErrorAction Stop)
+    }
+    catch {
+        $physicalDisks = @()
+    }
+
+    # CPU
+
+    $cores = [int]$cpu.NumberOfCores
+    $threads = [int]$cpu.NumberOfLogicalProcessors
+    $speed = [int]$cpu.MaxClockSpeed
+
+    if ($cores -lt 1) { $cores = 1 }
+
+    $cpuScore = $cores * ($speed / 1000.0)
+
+    if ($threads -gt $cores) {
+        $cpuScore *= 1.15
+    }
+
+    # RAM
+
+    $ramTotal = [Math]::Round(
+        [double]$computer.TotalPhysicalMemory / 1GB,2
+    )
+
+    $ramFree = [Math]::Round(
+        [double]$os.FreePhysicalMemory / 1MB,2
+    )
+
+    # GPU
+
+    $gpuResults = @(
+        foreach ($g in $video) {
+
+            $vram = 0
+
+            if ($g.AdapterRAM) {
+                $vram = [Math]::Round(
+                    [double]$g.AdapterRAM / 1GB,2
+                )
+            }
+
+            [PSCustomObject]@{
+                Name = [string]$g.Name
+                VRAM = $vram
+                Tier = Get-GPUTier $g.Name
+                Driver = [string]$g.DriverVersion
+                Status = [string]$g.Status
+            }
+        }
+    )
+
+    $bestTier = 0
+
+    foreach ($g in $gpuResults) {
+        if ($g.Tier -gt $bestTier) {
+            $bestTier = $g.Tier
+        }
+    }
+
+    # Storage
+
+    $diskResults = @(
+        foreach ($d in $disks) {
+            [PSCustomObject]@{
+                Drive = $d.DeviceID
+                Total = [Math]::Round($d.Size / 1GB,1)
+                Free = [Math]::Round($d.FreeSpace / 1GB,1)
+            }
+        }
+    )
+
+    $physicalResults = @(
+        foreach ($d in $physicalDisks) {
+            [PSCustomObject]@{
+                Name = $d.FriendlyName
+                Type = $d.MediaType
+                Size = [Math]::Round($d.Size / 1GB,1)
+            }
+        }
+    )
+
+    # RAM Modules
+
+    $ramModules = @(
+        foreach ($m in $memory) {
+            &#x27;{0} GB | {1} | {2} MHz&#x27; -f
+                [Math]::Round($m.Capacity / 1GB,1),
+                (Get-MemoryType $m.SMBIOSMemoryType),
+                $m.Speed
+        }
+    )
+
+    # Screen
+
+    $screen = [Windows.Forms.Screen]::PrimaryScreen.Bounds
+
+    # Return object
+
+    return [PSCustomObject]@{
+
+        Computer = &quot;$($computer.Manufacturer) $($computer.Model)&quot;
+
+        Motherboard = &quot;$($board.Manufacturer) $($board.Product)&quot;
+
+        CPU = ($cpu.Name -replace &#x27;\s+&#x27;,&#x27; &#x27;).Trim()
+
+        Cores = $cores
+        Threads = $threads
+        Speed = $speed
+        CPUScore = [Math]::Round($cpuScore,2)
+
+        RAM = $ramTotal
+        FreeRAM = $ramFree
+        RAMModules = $ramModules
+
+        GPUs = $gpuResults
+        BestGPU = $bestTier
+
+        Windows = $os.Caption
+        Version = $os.Version
+        Architecture = $os.OSArchitecture
+
+        Screen = &quot;$($screen.Width) x $($screen.Height)&quot;
+
+        Disks = $diskResults
+        PhysicalDisks = $physicalResults
+
+        ScanTime = Get-Date
+    }
+}
+
+# ---------------- GAME ANALYZER ----------------
+
+function Get-CompatibleGames {
+
+    param($Hardware)
+
+    $results = @(
+        foreach ($game in $script:GameDB) {
+
+            if ($Hardware.RAM -lt ($game.RAM - 0.5)) {
+                continue
+            }
+
+            if ($Hardware.CPUScore -lt $game.CPU) {
+                continue
+            }
+
+            if ($Hardware.BestGPU -lt $game.GPU) {
+                continue
+            }
+
+            $score = 0
+
+            $score += ($Hardware.BestGPU - $game.GPU)
+
+            if ($game.GPU -eq 0) {
+                $score += 1
+            }
+
+            $ramRatio = $Hardware.RAM / $game.RAM
+            $cpuRatio = $Hardware.CPUScore / $game.CPU
+
+            if ($ramRatio -lt 1.3) {
+                $score = [Math]::Min($score,0)
+            }
+            elseif ($ramRatio -lt 2) {
+                $score = [Math]::Min($score,1)
+            }
+
+            if ($cpuRatio -lt 1.15) {
+                $score = [Math]::Min($score,0)
+            }
+            elseif ($cpuRatio -lt 1.5) {
+                $score = [Math]::Min($score,1)
+            }
+
+            if ($score -le 0) {
+                $quality = &#x27;Minimum&#x27;
+                $fps = &#x27;20-30*&#x27;
+                $level = 0
+                $settings = &#x27;Lowest settings / 720p&#x27;
+            }
+            elseif ($score -eq 1) {
+                $quality = &#x27;Low&#x27;
+                $fps = &#x27;30-40*&#x27;
+                $level = 1
+                $settings = &#x27;Low settings / 720p&#x27;
+            }
+            elseif ($score -eq 2) {
+                $quality = &#x27;Medium&#x27;
+                $fps = &#x27;35-50*&#x27;
+                $level = 2
+                $settings = &#x27;Medium settings / 720p&#x27;
+            }
+            else {
+                $quality = &#x27;High&#x27;
+                $fps = &#x27;45-60+*&#x27;
+                $level = 3
+                $settings = &#x27;Medium-High settings&#x27;
+            }
+
+            [PSCustomObject]@{
+                Name = $game.Name
+                Kind = $game.Kind
+                Genre = $game.Genre
+                Free = $game.Free
+                Indie = $game.Indie
+                RAM = $game.RAM
+                Quality = $quality
+                FPS = $fps
+                Settings = $settings
+                Level = $level
+            }
+        }
+    )
+
+    return @($results | Sort-Object Name)
+}
+
+# ---------------- REPORT GENERATOR ----------------
+
+function New-FullReport {
+
+    param(
+        $Hardware,
+        $Games
+    )
+
+    $sb = New-Object System.Text.StringBuilder
+
+    [void]$sb.AppendLine((&#x27;=&#x27; * 75))
+    [void]$sb.AppendLine(&#x27;MOHA PC AI ANALYZER - ULTIMATE REPORT&#x27;)
+    [void]$sb.AppendLine(&quot;Date: $($Hardware.ScanTime)&quot;)
+    [void]$sb.AppendLine((&#x27;=&#x27; * 75))
+
+    [void]$sb.AppendLine(&#x27;&#x27;)
+    [void]$sb.AppendLine(&#x27;[ COMPUTER ]&#x27;)
+
+    [void]$sb.AppendLine(&quot;Computer: $($Hardware.Computer)&quot;)
+    [void]$sb.AppendLine(&quot;Motherboard: $($Hardware.Motherboard)&quot;)
+    [void]$sb.AppendLine(&quot;Resolution: $($Hardware.Screen)&quot;)
+
+    [void]$sb.AppendLine(&#x27;&#x27;)
+    [void]$sb.AppendLine(&#x27;[ PROCESSOR ]&#x27;)
+
+    [void]$sb.AppendLine(&quot;CPU: $($Hardware.CPU)&quot;)
+    [void]$sb.AppendLine(&quot;Cores: $($Hardware.Cores)&quot;)
+    [void]$sb.AppendLine(&quot;Threads: $($Hardware.Threads)&quot;)
+    [void]$sb.AppendLine(&quot;Speed: $($Hardware.Speed) MHz&quot;)
+    [void]$sb.AppendLine(&quot;CPU Score: $($Hardware.CPUScore)&quot;)
+
+    [void]$sb.AppendLine(&#x27;&#x27;)
+    [void]$sb.AppendLine(&#x27;[ MEMORY ]&#x27;)
+
+    [void]$sb.AppendLine(&quot;Installed RAM: $($Hardware.RAM) GB&quot;)
+    [void]$sb.AppendLine(&quot;Available RAM: $($Hardware.FreeRAM) GB&quot;)
+
+    foreach ($m in $Hardware.RAMModules) {
+        [void]$sb.AppendLine(&quot;Module: $m&quot;)
+    }
+
+    [void]$sb.AppendLine(&#x27;&#x27;)
+    [void]$sb.AppendLine(&#x27;[ GRAPHICS ]&#x27;)
+
+    foreach ($g in $Hardware.GPUs) {
+        [void]$sb.AppendLine(&quot;GPU: $($g.Name)&quot;)
+        [void]$sb.AppendLine(&quot;VRAM: $($g.VRAM) GB (reported)&quot;)
+        [void]$sb.AppendLine(&quot;Driver: $($g.Driver)&quot;)
+        [void]$sb.AppendLine(&quot;GPU Tier: $($g.Tier)/6&quot;)
+        [void]$sb.AppendLine(&quot;Status: $($g.Status)&quot;)
+    }
+
+    [void]$sb.AppendLine(&#x27;&#x27;)
+    [void]$sb.AppendLine(&#x27;[ WINDOWS ]&#x27;)
+
+    [void]$sb.AppendLine(&quot;OS: $($Hardware.Windows)&quot;)
+    [void]$sb.AppendLine(&quot;Version: $($Hardware.Version)&quot;)
+    [void]$sb.AppendLine(&quot;Architecture: $($Hardware.Architecture)&quot;)
+
+    [void]$sb.AppendLine(&#x27;&#x27;)
+    [void]$sb.AppendLine(&#x27;[ STORAGE ]&#x27;)
+
+    foreach ($d in $Hardware.PhysicalDisks) {
+        [void]$sb.AppendLine(
+            &quot;Physical: $($d.Name) | $($d.Type) | $($d.Size) GB&quot;
+        )
+    }
+
+    foreach ($d in $Hardware.Disks) {
+        [void]$sb.AppendLine(
+            &quot;$($d.Drive): $($d.Total) GB | Free: $($d.Free) GB&quot;
+        )
+    }
+
+    [void]$sb.AppendLine(&#x27;&#x27;)
+    [void]$sb.AppendLine((&#x27;=&#x27; * 75))
+    [void]$sb.AppendLine(&quot;[ COMPATIBLE GAMES: $($Games.Count) ]&quot;)
+    [void]$sb.AppendLine((&#x27;=&#x27; * 75))
+
+    $number = 0
+
+    foreach ($g in $Games) {
+        $number++
+
+        [void]$sb.AppendLine(
+            &quot;$number. $($g.Name) | $($g.Kind) | $($g.Quality) | $($g.FPS)&quot;
+        )
+
+        [void]$sb.AppendLine(
+            &quot;   RAM: $($g.RAM) GB | $($g.Settings) | $($g.Genre)&quot;
+        )
+    }
+
+    [void]$sb.AppendLine(&#x27;&#x27;)
+    [void]$sb.AppendLine(&#x27;IMPORTANT:&#x27;)
+    [void]$sb.AppendLine(
+        &#x27;* FPS values are rough estimates, not benchmark results.&#x27;
+    )
+
+    [void]$sb.AppendLine(&#x27;&#x27;)
+    [void]$sb.AppendLine(&#x27;[ AI ANALYSIS REQUEST ]&#x27;)
+
+    [void]$sb.AppendLine(
+        &#x27;Analyze this hardware and recommend additional games.&#x27;
+    )
+
+    [void]$sb.AppendLine(
+        &#x27;Include realistic compatibility, minimum RAM, FPS estimates,&#x27;
+    )
+
+    [void]$sb.AppendLine(
+        &#x27;graphics settings and known compatibility problems.&#x27;
+    )
+
+    [void]$sb.AppendLine(
+        &#x27;Check the existing game list and identify incorrect entries.&#x27;
+    )
+
+    [void]$sb.AppendLine(
+        &#x27;Do not claim that estimated FPS values are measured results.&#x27;
+    )
+
+    [void]$sb.AppendLine((&#x27;=&#x27; * 75))
+
+    return $sb.ToString()
+}
+
+# ---------------- MAIN WINDOW ----------------
+
+$form = New-Object Windows.Forms.Form
+
+$form.Text = &#x27;MOHA PC AI ANALYZER - ULTIMATE EDITION&#x27;
+$form.Size = [Drawing.Size]::new(1120,820)
+$form.MinimumSize = [Drawing.Size]::new(1000,700)
+$form.StartPosition = &#x27;CenterScreen&#x27;
+$form.BackColor = $C.Background
+$form.ForeColor = $C.White
+$form.Font = [Drawing.Font]::new(&#x27;Segoe UI&#x27;,9)
+
+# ---------------- HEADER ----------------
+
+$header = New-Object Windows.Forms.Label
+
+$header.Text = &#x27;MOHA PC AI ANALYZER&#x27;
+$header.Location = [Drawing.Point]::new(20,12)
+$header.Size = [Drawing.Size]::new(800,40)
+$header.ForeColor = $C.Blue
+$header.Font = [Drawing.Font]::new(
+    &#x27;Segoe UI&#x27;,22,[Drawing.FontStyle]::Bold
+)
+
+$form.Controls.Add($header)
+
+$subHeader = New-Object Windows.Forms.Label
+
+$subHeader.Text = &#x27;ULTIMATE EDITION  |  HARDWARE SCANNER  |  GAME ENGINE  |  AI CONNECT&#x27;
+$subHeader.Location = [Drawing.Point]::new(23,52)
+$subHeader.Size = [Drawing.Size]::new(950,25)
+$subHeader.ForeColor = $C.Gray
+
+$form.Controls.Add($subHeader)
+
+# ---------------- TABS ----------------
+
+$tabs = New-Object Windows.Forms.TabControl
+
+$tabs.Location = [Drawing.Point]::new(20,85)
+$tabs.Size = [Drawing.Size]::new(1060,490)
+$tabs.Anchor = &#x27;Top,Bottom,Left,Right&#x27;
+
+$tabReport = New-Object Windows.Forms.TabPage
+$tabReport.Text = &#x27;PC REPORT&#x27;
+$tabReport.BackColor = $C.Background
+
+$tabGames = New-Object Windows.Forms.TabPage
+$tabGames.Text = &#x27;COMPATIBLE GAMES&#x27;
+$tabGames.BackColor = $C.Background
+
+[void]$tabs.TabPages.Add($tabReport)
+[void]$tabs.TabPages.Add($tabGames)
+
+$form.Controls.Add($tabs)
+
+# ---------------- REPORT BOX ----------------
+
+$txtReport = New-Object Windows.Forms.TextBox
+
+$txtReport.Multiline = $true
+$txtReport.ReadOnly = $true
+$txtReport.Dock = &#x27;Fill&#x27;
+$txtReport.ScrollBars = &#x27;Both&#x27;
+$txtReport.WordWrap = $false
+$txtReport.BackColor = $C.Input
+$txtReport.ForeColor = [Drawing.Color]::LightGreen
+$txtReport.Font = [Drawing.Font]::new(&#x27;Consolas&#x27;,10)
+
+[void]$tabReport.Controls.Add($txtReport)
+
+# ---------------- GAME FILTERS ----------------
+
+$filterPanel = New-Object Windows.Forms.Panel
+
+$filterPanel.Dock = &#x27;Top&#x27;
+$filterPanel.Height = 42
+$filterPanel.BackColor = $C.Background
+
+$searchLabel = New-Object Windows.Forms.Label
+$searchLabel.Text = &#x27;Search:&#x27;
+$searchLabel.Location = [Drawing.Point]::new(8,12)
+$searchLabel.Size = [Drawing.Size]::new(55,22)
+
+$txtSearch = New-Object Windows.Forms.TextBox
+$txtSearch.Location = [Drawing.Point]::new(65,8)
+$txtSearch.Size = [Drawing.Size]::new(230,25)
+
+$comboKind = New-Object Windows.Forms.ComboBox
+$comboKind.Location = [Drawing.Point]::new(305,8)
+$comboKind.Size = [Drawing.Size]::new(100,25)
+$comboKind.DropDownStyle = &#x27;DropDownList&#x27;
+
+[void]$comboKind.Items.AddRange(@(&#x27;All&#x27;,&#x27;2D&#x27;,&#x27;3D&#x27;))
+$comboKind.SelectedIndex = 0
+
+$checkFree = New-Object Windows.Forms.CheckBox
+$checkFree.Text = &#x27;Free only&#x27;
+$checkFree.Location = [Drawing.Point]::new(420,10)
+$checkFree.AutoSize = $true
+
+$checkIndie = New-Object Windows.Forms.CheckBox
+$checkIndie.Text = &#x27;Indie only&#x27;
+$checkIndie.Location = [Drawing.Point]::new(530,10)
+$checkIndie.AutoSize = $true
+
+$filterPanel.Controls.AddRange(@(
+    $searchLabel,
+    $txtSearch,
+    $comboKind,
+    $checkFree,
+    $checkIndie
+))
+
+[void]$tabGames.Controls.Add($filterPanel)
+
+# ---------------- GAME LIST ----------------
+
+$gameList = New-Object Windows.Forms.ListView
+
+$gameList.View = &#x27;Details&#x27;
+$gameList.Dock = &#x27;Fill&#x27;
+$gameList.FullRowSelect = $true
+$gameList.GridLines = $true
+$gameList.BackColor = $C.Input
+$gameList.ForeColor = $C.White
+$gameList.Font = [Drawing.Font]::new(&#x27;Segoe UI&#x27;,9)
+
+$columns = @(
+    @(&#x27;#&#x27;,45),
+    @(&#x27;Game&#x27;,235),
+    @(&#x27;Type&#x27;,55),
+    @(&#x27;Genre&#x27;,115),
+    @(&#x27;Free&#x27;,50),
+    @(&#x27;RAM&#x27;,55),
+    @(&#x27;Quality&#x27;,85),
+    @(&#x27;FPS&#x27;,75),
+    @(&#x27;Settings&#x27;,220)
+)
+
+foreach ($column in $columns) {
+    [void]$gameList.Columns.Add(
+        [string]$column[0],
+        [int]$column[1]
+    )
+}
+
+[void]$tabGames.Controls.Add($gameList)
+
+$filterPanel.BringToFront()
+
+# ---------------- GAME VIEW ----------------
+
+function Update-GameList {
+
+    $gameList.BeginUpdate()
+
+    try {
+
+        $gameList.Items.Clear()
+
+        $searchText = $txtSearch.Text.Trim()
+
+        $index = 0
+
+        foreach ($g in $script:GameResults) {
+
+            if (
+                $comboKind.SelectedItem -ne &#x27;All&#x27; -and
+                $g.Kind -ne $comboKind.SelectedItem
+            ) {
+                continue
+            }
+
+            if ($checkFree.Checked -and -not $g.Free) {
+                continue
+            }
+
+            if ($checkIndie.Checked -and -not $g.Indie) {
+                continue
+            }
+
+            if (
+                $searchText -and
+                $g.Name.IndexOf(
+                    $searchText,
+                    [StringComparison]::OrdinalIgnoreCase
+                ) -lt 0
+            ) {
+                continue
+            }
+
+            $index++
+
+            $item = New-Object Windows.Forms.ListViewItem(
+                [string]$index
+            )
+
+            $freeText = &#x27;No&#x27;
+            if ($g.Free) { $freeText = &#x27;Yes&#x27; }
+
+            [void]$item.SubItems.Add($g.Name)
+            [void]$item.SubItems.Add($g.Kind)
+            [void]$item.SubItems.Add($g.Genre)
+            [void]$item.SubItems.Add($freeText)
+            [void]$item.SubItems.Add(&quot;$($g.RAM) GB&quot;)
+            [void]$item.SubItems.Add($g.Quality)
+            [void]$item.SubItems.Add($g.FPS)
+            [void]$item.SubItems.Add($g.Settings)
+
+            switch ($g.Level) {
+                0 { $item.ForeColor = [Drawing.Color]::Tomato }
+                1 { $item.ForeColor = [Drawing.Color]::Orange }
+                2 { $item.ForeColor = [Drawing.Color]::Khaki }
+                3 { $item.ForeColor = [Drawing.Color]::LightGreen }
+            }
+
+            [void]$gameList.Items.Add($item)
+        }
+    }
+    finally {
+        $gameList.EndUpdate()
+    }
+}
+
+$txtSearch.Add_TextChanged({ Update-GameList })
+$comboKind.Add_SelectedIndexChanged({ Update-GameList })
+$checkFree.Add_CheckedChanged({ Update-GameList })
+$checkIndie.Add_CheckedChanged({ Update-GameList })
+
+# ---------------- BUTTON FACTORY ----------------
+
+function New-MohaButton {
+
+    param(
+        [string]$Text,
+        [int]$X,
+        [int]$Y,
+        [int]$Width,
+        [int]$Height,
+        [Drawing.Color]$Color
+    )
+
+    $button = New-Object Windows.Forms.Button
+
+    $button.Text = $Text
+
+    $button.Location = [Drawing.Point]::new($X,$Y)
+
+    $button.Size = [Drawing.Size]::new($Width,$Height)
+
+    $button.BackColor = $Color
+    $button.ForeColor = $C.White
+
+    $button.FlatStyle = &#x27;Flat&#x27;
+    $button.FlatAppearance.BorderSize = 0
+
+    $button.Font = [Drawing.Font]::new(
+        &#x27;Segoe UI&#x27;,9,[Drawing.FontStyle]::Bold
+    )
+
+    $button.Cursor = [Windows.Forms.Cursors]::Hand
+    $button.Anchor = &#x27;Bottom,Left&#x27;
+
+    [void]$form.Controls.Add($button)
+
+    return $button
+}
+
+# ---------------- MAIN BUTTONS ----------------
+
+$btnScan = New-MohaButton &#x27;SCAN MY PC&#x27; 20 590 190 40 $C.Blue
+
+$btnSave = New-MohaButton &#x27;SAVE REPORT&#x27; 220 590 165 40 $C.Green
+
+$btnCopy = New-MohaButton &#x27;COPY REPORT&#x27; 395 590 165 40 $C.Green
+
+$btnCSV = New-MohaButton &#x27;EXPORT GAMES CSV&#x27; 570 590 190 40 $C.Orange
+
+# ---------------- AI PROVIDERS ----------------
+
+$AIProviders = [ordered]@{
+
+    &#x27;CHATGPT&#x27; = &#x27;https://chatgpt.com/&#x27;
+
+    &#x27;GEMINI&#x27; = &#x27;https://gemini.google.com/&#x27;
+
+    &#x27;CLAUDE&#x27; = &#x27;https://claude.ai/new&#x27;
+
+    &#x27;COPILOT&#x27; = &#x27;https://copilot.microsoft.com/&#x27;
+
+    &#x27;GROK&#x27; = &#x27;https://grok.com/&#x27;
+
+    &#x27;DEEPSEEK&#x27; = &#x27;https://chat.deepseek.com/&#x27;
+
+    &#x27;PERPLEXITY&#x27; = &#x27;https://www.perplexity.ai/&#x27;
+
+    &#x27;MISTRAL&#x27; = &#x27;https://chat.mistral.ai/&#x27;
+
+    &#x27;META AI&#x27; = &#x27;https://www.meta.ai/&#x27;
+
+    &#x27;QWEN&#x27; = &#x27;https://chat.qwen.ai/&#x27;
+}
+
+function Open-AIProvider {
+
+    param([string]$URL)
+
+    if ([string]::IsNullOrWhiteSpace($script:FullReport)) {
+        Show-Message &#x27;Please scan your PC first.&#x27;
+        return
+    }
+
+    try {
+        Set-Clipboard -Value $script:FullReport
+
+        Start-Process -FilePath $URL
+
+        Show-Message (
+            &quot;The report was copied to your clipboard.`n`n&quot; +
+            &quot;Paste it in the AI conversation using Ctrl+V.&quot;
+        )
+    }
+    catch {
+        Show-Message &quot;Could not open AI website.`n$($_.Exception.Message)&quot;
+    }
+}
+
+$aiIndex = 0
+
+foreach ($provider in $AIProviders.GetEnumerator()) {
+
+    $column = $aiIndex % 6
+    $row = [Math]::Floor($aiIndex / 6)
+
+    $x = 20 + ($column * 158)
+    $y = 645 + ($row * 44)
+
+    $button = New-MohaButton `
+        $provider.Key $x $y 150 36 $C.Panel
+
+    $button.Tag = $provider.Value
+
+    $button.Add_Click({
+        Open-AIProvider -URL ([string]$this.Tag)
+    })
+
+    $aiIndex++
+}
+
+# ---------------- OPEN ALL AI ----------------
+
+$btnAllAI = New-MohaButton &#x27;OPEN ALL AI&#x27; 810 689 150 36 $C.Orange
+
+$btnAllAI.Add_Click({
+
+    if (-not $script:FullReport) {
+        Show-Message &#x27;Please scan your PC first.&#x27;
+        return
+    }
+
+    $answer = [Windows.Forms.MessageBox]::Show(
+        &#x27;Open all AI websites? The PC report will be copied.&#x27;,
+        &#x27;MOHA AI CONNECT&#x27;,
+        [Windows.Forms.MessageBoxButtons]::YesNo,
+        [Windows.Forms.MessageBoxIcon]::Question
+    )
+
+    if ($answer -ne [Windows.Forms.DialogResult]::Yes) {
+        return
+    }
+
+    try {
+        Set-Clipboard -Value $script:FullReport
+
+        foreach ($url in $AIProviders.Values) {
+            Start-Process -FilePath $url
+        }
+
+        Show-Message (
+            &#x27;AI websites opened successfully.&#x27; +
+            &quot;`nPaste the report using Ctrl+V.&quot;
+        )
+    }
+    catch {
+        Show-Message $_.Exception.Message
+    }
+})
+
+# ---------------- STATUS ----------------
+
+$lblStatus = New-Object Windows.Forms.Label
+
+$lblStatus.Text = &#x27;READY - PRESS SCAN MY PC&#x27;
+$lblStatus.Location = [Drawing.Point]::new(20,738)
+$lblStatus.Size = [Drawing.Size]::new(1000,22)
+$lblStatus.ForeColor = $C.Gray
+$lblStatus.Anchor = &#x27;Bottom,Left,Right&#x27;
+
+[void]$form.Controls.Add($lblStatus)
+
+$progressBar = New-Object Windows.Forms.ProgressBar
+
+$progressBar.Location = [Drawing.Point]::new(20,763)
+$progressBar.Size = [Drawing.Size]::new(1060,15)
+$progressBar.Anchor = &#x27;Bottom,Left,Right&#x27;
+
+[void]$form.Controls.Add($progressBar)
+
+# ---------------- SCAN ENGINE ----------------
+
+function Invoke-MohaScan {
+
+    $btnScan.Enabled = $false
+
+    try {
+
+        Set-ScanStatus &#x27;STEP 1/3 - SCANNING HARDWARE...&#x27; 15
+
+        $newHardware = Get-HardwareInformation
+
+        Set-ScanStatus &#x27;STEP 2/3 - ANALYZING GAMES...&#x27; 55
+
+        $newGames = @(Get-CompatibleGames -Hardware $newHardware)
+
+        Set-ScanStatus &#x27;STEP 3/3 - GENERATING REPORT...&#x27; 85
+
+        $newReport = New-FullReport `
+            -Hardware $newHardware `
+            -Games $newGames
+
+        # Commit results only after successful completion
+
+        $script:PCInfo = $newHardware
+        $script:GameResults = $newGames
+        $script:FullReport = $newReport
+        $script:ScanDate = Get-Date
+
+        # Display report
+
+        $txtReport.Text = $script:FullReport
+
+        Update-GameList
+
+        $tabs.SelectedTab = $tabReport
+
+        Set-ScanStatus (
+            &quot;SCAN COMPLETE - $($newGames.Count) GAMES FOUND&quot;
+        ) 100
+
+    }
+    catch {
+
+        $errorDetails = $_.Exception.Message
+
+        Set-ScanStatus &#x27;SCAN FAILED - SEE ERROR DETAILS&#x27; 0
+
+        Show-Message (
+            &quot;SCAN FAILED`n`n&quot; +
+            &quot;Message:`n$errorDetails`n`n&quot; +
+            &quot;The previous successful report, if any, was preserved.&quot;
+        )
+    }
+    finally {
+        $btnScan.Enabled = $true
+    }
+}
+
+$btnScan.Add_Click({
+    Invoke-MohaScan
+})
+
+# ---------------- SAVE REPORT ----------------
+
+$btnSave.Add_Click({
+
+    if (-not $script:FullReport) {
+        Show-Message &#x27;Please scan your PC first.&#x27;
+        return
+    }
+
+    $dialog = New-Object Windows.Forms.SaveFileDialog
+
+    $dialog.Title = &#x27;Save MOHA PC Report&#x27;
+    $dialog.Filter = &#x27;Text File (*.txt)|*.txt&#x27;
+    $dialog.FileName = &#x27;MOHA_PC_Report.txt&#x27;
+
+    if (
+        $dialog.ShowDialog() -eq
+        [Windows.Forms.DialogResult]::OK
+    ) {
+
+        try {
+            Set-Content `
+                -LiteralPath $dialog.FileName `
+                -Value $script:FullReport `
+                -Encoding UTF8
+
+            Show-Message &#x27;Report saved successfully.&#x27;
+        }
+        catch {
+            Show-Message $_.Exception.Message
+        }
+    }
+})
+
+# ---------------- COPY REPORT ----------------
+
+$btnCopy.Add_Click({
+
+    if (-not $script:FullReport) {
+        Show-Message &#x27;Please scan your PC first.&#x27;
+        return
+    }
+
+    try {
+        Set-Clipboard -Value $script:FullReport
+
+        Show-Message &#x27;Report copied successfully. Use Ctrl+V.&#x27;
+    }
+    catch {
+        Show-Message &quot;Clipboard error:`n$($_.Exception.Message)&quot;
+    }
+})
+
+# ---------------- EXPORT CSV ----------------
+
+$btnCSV.Add_Click({
+
+    if (-not $script:GameResults -or $script:GameResults.Count -eq 0) {
+        Show-Message &#x27;No compatible games to export.&#x27;
+        return
+    }
+
+    $dialog = New-Object Windows.Forms.SaveFileDialog
+
+    $dialog.Title = &#x27;Export Compatible Games&#x27;
+    $dialog.Filter = &#x27;CSV File (*.csv)|*.csv&#x27;
+    $dialog.FileName = &#x27;MOHA_Games.csv&#x27;
+
+    if (
+        $dialog.ShowDialog() -eq
+        [Windows.Forms.DialogResult]::OK
+    ) {
+
+        try {
+
+            $script:GameResults |
+                Select-Object Name,Kind,Genre,Free,Indie,RAM,Quality,FPS,Settings |
+                Export-Csv `
+                    -LiteralPath $dialog.FileName `
+                    -NoTypeInformation `
+                    -Encoding UTF8
+
+            Show-Message &#x27;Games exported successfully.&#x27;
+        }
+        catch {
+            Show-Message $_.Exception.Message
+        }
+    }
+})
+
+# ---------------- START APPLICATION ----------------
+
+$form.Add_Shown({
+
+    $form.Activate()
+
+    Set-ScanStatus &#x27;READY - YOUR PC ANALYZER IS ONLINE&#x27; 0
+})
+
+[void]$form.ShowDialog()
+
+# ==============================================================
+# END OF MOHA PC AI ANALYZER - ULTIMATE EDITION
+# ==============================================================
+</pre></div>
+   <div class="note" id="pasteHint"></div>
+  </section>
+ </div>
+</main>
+<footer class="wrap">MOHA PC AI ANALYZER · ULTIMATE EDITION</footer>
+<script>
+const translations = {"ar":{"name":"MOHA PC AI ANALYZER","tag":"ULTIMATE EDITION · فاحص العتاد · محلل الألعاب · اتصال الذكاء الاصطناعي","intro":"افحص مواصفات الكمبيوتر واعرف الألعاب التي قد تعمل عليه، ثم انسخ التقرير إلى مساعد الذكاء الاصطناعي الذي تفضله.","copy":"نسخ الكود بالكامل","copied":"تم نسخ الكود!","codeTitle":"كود PowerShell الكامل","stepsTitle":"طريقة التشغيل","steps":["افتح صفحة MOHA على الكمبيوتر باستخدام المتصفح.","اضغط «نسخ الكود بالكامل».","افتح قائمة ابدأ واكتب Windows PowerShell ثم افتحه.","الصق الكود في نافذة PowerShell باستخدام Ctrl + V.","اضغط Enter وانتظر ظهور نافذة MOHA PC AI ANALYZER.","اضغط SCAN MY PC لبدء فحص الجهاز."],"warning":"تنبيه: لا تشغّل كوداً لا تعرف مصدره. راجع محتواه قبل اللصق. هذا الكود يجمع معلومات العتاد محلياً ويتيح لك نسخ التقرير إلى مواقع الذكاء الاصطناعي؛ لا يرسل التقرير تلقائياً.","note":"تقديرات FPS تقريبية وليست نتائج اختبار فعلية. توافق الألعاب يتأثر بالتعريفات وإصدار اللعبة وإعداداتها.","githubTitle":"نشر الموقع مجاناً على GitHub Pages","github":["سجّل الدخول إلى GitHub وأنشئ مستودعاً جديداً (New repository).","اجعل المستودع Public، وسمّه مثلاً moha-pc-analyzer.","أنشئ ملفاً باسم index.html داخل المستودع، والصق محتوى صفحة الموقع فيه.","افتح Settings ثم Pages.","في Build and deployment اختر Deploy from a branch، ثم main و /(root)، واضغط Save.","بعد اكتمال النشر سيظهر رابط موقعك في صفحة Pages، ويمكنك إرساله لأصدقائك."],"repo":"فتح GitHub","language":"اللغة","aboutKicker":"نظرة عامة على المشروع","aboutTitle":"كيف يعمل MOHA","aboutLead":"مشروع عملي لفحص مواصفات الكمبيوتر ومقارنة قدراته بمتطلبات مجموعة من الألعاب. يجمع معلومات النظام في تقرير منظم، ثم يعرض الألعاب التي تبدو مناسبة وفق قواعد تقديرية واضحة.","aboutHardwareTitle":"فحص مكونات الجهاز","aboutHardwareText":"يجمع معلومات مثل اسم المعالج، والذاكرة RAM، وبطاقة الرسوميات، وذاكرة الفيديو، وإصدار Windows، ووحدات التخزين ودقة الشاشة المتاحة.","aboutGamesTitle":"مطابقة الألعاب","aboutGamesText":"يقارن مواصفات الجهاز بمتطلبات الألعاب الموجودة في قاعدة بيانات داخلية، ثم يصنف التوافق ويقترح مستوى إعدادات مناسباً عند توفر بيانات كافية.","aboutReportTitle":"تقرير منظم","aboutReportText":"ينشئ ملخصاً لمكونات الجهاز ونتائج المطابقة، ويمكن نسخه أو حفظه أو تصديره بصيغة CSV لمراجعته لاحقاً.","aboutAiTitle":"مساعدة أدوات الذكاء الاصطناعي","aboutAiText":"يمكن نسخ التقرير وفتحه في خدمة ذكاء اصطناعي تختارها لطلب تفسير إضافي أو اقتراح ألعاب. أنت من يلصق التقرير ويرسله بنفسك.","aboutWorkflowTitle":"تسلسل العمل","aboutWorkflowText":"فحص محلي للمواصفات ← مقارنة بقاعدة الألعاب ← إنشاء تقرير ← مراجعة النتائج أو مشاركتها يدوياً.","aboutLimitsTitle":"حدود التقدير","aboutLimitsText":"النتائج إرشادية وليست اختبار أداء فعلياً. قد تختلف التجربة حسب تعريفات الجهاز، وإعدادات اللعبة، ودقتها، وتحديثاتها، وحالة التبريد."},"en":{"name":"MOHA PC AI ANALYZER","tag":"ULTIMATE EDITION · HARDWARE SCANNER · GAME ANALYZER · AI CONNECT","intro":"Scan your PC hardware, review games that may run on it, and copy the report to your preferred AI assistant.","copy":"Copy full code","copied":"Code copied!","codeTitle":"Complete PowerShell code","stepsTitle":"How to run","steps":["Open the MOHA page on your Windows PC.","Click “Copy full code”.","Open Start, type Windows PowerShell, and launch it.","Paste the code into PowerShell with Ctrl + V.","Press Enter and wait for the MOHA PC AI ANALYZER window.","Click SCAN MY PC to scan your computer."],"warning":"Safety note: Never paste code from a source you do not trust. Review it first. This script reads hardware information locally and lets you copy the report to AI websites; it does not automatically send the report.","note":"FPS figures are rough estimates, not benchmark results. Actual compatibility depends on drivers, game version, and settings.","githubTitle":"Publish free with GitHub Pages","github":["Sign in to GitHub and create a new repository.","Set it to Public; for example, name it moha-pc-analyzer.","Create a file named index.html in the repository and paste the website HTML into it.","Open Settings, then Pages.","Under Build and deployment choose Deploy from a branch, select main and /(root), then click Save.","When deployment finishes, GitHub Pages will show your public website URL. Share that URL with friends."],"repo":"Open GitHub","language":"Language","aboutKicker":"PROJECT OVERVIEW","aboutTitle":"How MOHA works","aboutLead":"A practical PC inspection tool that compares your computer’s specifications with a built-in catalogue of games. It creates a structured report and estimates which titles may be suitable using transparent rule-based checks.","aboutHardwareTitle":"Inspect PC hardware","aboutHardwareText":"Collects details such as processor name, installed RAM, graphics adapter, video memory, Windows version, storage devices, and available display resolution.","aboutGamesTitle":"Game compatibility","aboutGamesText":"Compares your PC profile with requirements stored in the local game catalogue, then groups likely matches and suggests settings where enough data is available.","aboutReportTitle":"Structured report","aboutReportText":"Builds a readable summary of hardware and game matches. You can copy it, save it, or export it as CSV for later review.","aboutAiTitle":"AI-assisted interpretation","aboutAiText":"Copy the report and open an AI service of your choice for further explanation or game ideas. You decide what to paste and send; the page does not submit it automatically.","aboutWorkflowTitle":"Workflow","aboutWorkflowText":"Local hardware scan → comparison with the game catalogue → report generation → review or manual sharing.","aboutLimitsTitle":"Estimation limits","aboutLimitsText":"Results are guidance, not real benchmark measurements. Actual performance can vary with drivers, game settings, resolution, updates, and cooling."},"fr":{"name":"MOHA PC AI ANALYZER","tag":"ÉDITION ULTIMATE · ANALYSE DU MATÉRIEL · JEUX · IA","intro":"Analysez le matériel de votre PC, consultez les jeux susceptibles de fonctionner et copiez le rapport vers votre assistant IA préféré.","copy":"Copier tout le code","copied":"Code copié !","codeTitle":"Code PowerShell complet","stepsTitle":"Comment lancer le programme","steps":["Ouvrez la page MOHA sur votre PC Windows.","Cliquez sur « Copier tout le code ».","Ouvrez le menu Démarrer, recherchez Windows PowerShell et lancez-le.","Collez le code dans PowerShell avec Ctrl + V.","Appuyez sur Entrée et attendez la fenêtre MOHA PC AI ANALYZER.","Cliquez sur SCAN MY PC pour analyser votre ordinateur."],"warning":"Sécurité : ne collez jamais du code provenant d’une source inconnue. Vérifiez-le d’abord. Ce script lit localement les informations matérielles et vous permet de copier le rapport vers des sites IA ; il ne l’envoie pas automatiquement.","note":"Les valeurs FPS sont des estimations, pas des mesures réelles. La compatibilité dépend aussi des pilotes, de la version du jeu et des réglages.","githubTitle":"Publier gratuitement avec GitHub Pages","github":["Connectez-vous à GitHub et créez un nouveau dépôt.","Choisissez Public ; par exemple, nommez-le moha-pc-analyzer.","Créez un fichier index.html dans le dépôt et collez-y le code HTML du site.","Ouvrez Settings, puis Pages.","Dans Build and deployment, choisissez Deploy from a branch, sélectionnez main et /(root), puis cliquez sur Save.","Une fois le déploiement terminé, GitHub Pages affichera l’adresse publique du site. Vous pourrez la partager."],"repo":"Ouvrir GitHub","language":"Langue","aboutKicker":"PRÉSENTATION DU PROJET","aboutTitle":"Fonctionnement de MOHA","aboutLead":"Un outil pratique qui examine la configuration du PC et la compare à un catalogue intégré de jeux. Il produit un rapport structuré et estime les titres susceptibles de convenir à partir de règles de comparaison.","aboutHardwareTitle":"Analyse du matériel","aboutHardwareText":"Récupère notamment le processeur, la mémoire RAM, la carte graphique, la mémoire vidéo, la version de Windows, les disques et la résolution disponible.","aboutGamesTitle":"Compatibilité des jeux","aboutGamesText":"Compare le profil du PC aux exigences enregistrées dans le catalogue local, classe les correspondances probables et suggère des réglages lorsque les données le permettent.","aboutReportTitle":"Rapport structuré","aboutReportText":"Crée un résumé lisible du matériel et des correspondances. Il peut être copié, enregistré ou exporté au format CSV.","aboutAiTitle":"Interprétation avec l’IA","aboutAiText":"Copiez le rapport et ouvrez le service d’IA de votre choix pour obtenir des explications ou des idées de jeux. Vous choisissez vous-même ce que vous collez et envoyez.","aboutWorkflowTitle":"Étapes","aboutWorkflowText":"Analyse locale → comparaison avec le catalogue → création du rapport → consultation ou partage manuel.","aboutLimitsTitle":"Limites des estimations","aboutLimitsText":"Les résultats sont indicatifs et ne proviennent pas de benchmarks réels. Les performances varient selon les pilotes, les réglages, la résolution, les mises à jour et le refroidissement."},"pt":{"name":"MOHA PC AI ANALYZER","tag":"EDIÇÃO DEFINITIVA · ANÁLISE DE HARDWARE · COMPATIBILIDADE DE JOGOS · IA","intro":"Analise o hardware do seu computador, descubra quais jogos podem funcionar nele e copie o relatório para o seu assistente de IA favorito.","copy":"Copiar código completo","copied":"Código copiado!","codeTitle":"Código PowerShell completo","stepsTitle":"Como executar","steps":["Abra a página MOHA no seu computador Windows.","Clique em «Copiar código completo».","Abra o menu Iniciar, procure Windows PowerShell e execute-o.","Cole o código no PowerShell usando Ctrl + V.","Pressione Enter e aguarde a janela MOHA PC AI ANALYZER.","Clique em SCAN MY PC para analisar o computador."],"warning":"Segurança: não execute códigos de fontes desconhecidas. Revise o conteúdo antes de colar. Este script lê as informações do hardware localmente e permite copiar o relatório para sites de IA; ele não envia o relatório automaticamente.","note":"Os valores de FPS são estimativas, não resultados de testes reais. A compatibilidade também depende dos drivers, da versão do jogo e das configurações.","language":"Idioma","aboutKicker":"VISÃO GERAL DO PROJETO","aboutTitle":"Como o MOHA funciona","aboutLead":"Uma ferramenta prática que analisa as especificações do computador e as compara com um catálogo integrado de jogos. Gera um relatório organizado e estima quais títulos podem ser adequados com base em regras de comparação.","aboutHardwareTitle":"Análise do hardware","aboutHardwareText":"Reúne dados como processador, memória RAM, placa gráfica, memória de vídeo, versão do Windows, unidades de armazenamento e resolução disponível.","aboutGamesTitle":"Compatibilidade de jogos","aboutGamesText":"Compara o perfil do computador com os requisitos guardados no catálogo local, organiza os jogos por compatibilidade provável e sugere configurações quando há dados suficientes.","aboutReportTitle":"Relatório organizado","aboutReportText":"Cria um resumo do hardware e das correspondências de jogos. Pode ser copiado, guardado ou exportado em CSV.","aboutAiTitle":"Interpretação com IA","aboutAiText":"Copie o relatório e abra o serviço de IA que preferir para pedir explicações ou sugestões. Você escolhe o que colar e enviar; a página não envia os dados automaticamente.","aboutWorkflowTitle":"Fluxo de trabalho","aboutWorkflowText":"Análise local → comparação com o catálogo → geração do relatório → revisão ou partilha manual.","aboutLimitsTitle":"Limites das estimativas","aboutLimitsText":"Os resultados são orientações, não medições reais de benchmark. O desempenho varia conforme drivers, configurações, resolução, atualizações e refrigeração."},"es":{"name":"MOHA PC AI ANALYZER","tag":"EDICIÓN DEFINITIVA · ANÁLISIS DE HARDWARE · COMPATIBILIDAD DE JUEGOS · IA","intro":"Analiza el hardware de tu PC, descubre qué juegos podrían funcionar y copia el informe a tu asistente de IA favorito.","copy":"Copiar código completo","copied":"¡Código copiado!","codeTitle":"Código completo de PowerShell","stepsTitle":"Cómo ejecutarlo","steps":["Abre la página MOHA en tu PC con Windows.","Pulsa «Copiar código completo».","Abre el menú Inicio, busca Windows PowerShell y ejecútalo.","Pega el código en PowerShell con Ctrl + V.","Pulsa Enter y espera a que aparezca la ventana MOHA PC AI ANALYZER.","Pulsa SCAN MY PC para analizar tu ordenador."],"warning":"Seguridad: no ejecutes código de fuentes desconocidas. Revisa su contenido antes de pegarlo. Este script lee la información del hardware localmente y te permite copiar el informe a sitios de IA; no lo envía automáticamente.","note":"Los valores de FPS son estimaciones, no resultados de pruebas reales. La compatibilidad también depende de los controladores, la versión del juego y la configuración.","language":"Idioma","aboutKicker":"DESCRIPCIÓN DEL PROYECTO","aboutTitle":"Cómo funciona MOHA","aboutLead":"Una herramienta práctica que analiza las especificaciones del ordenador y las compara con un catálogo integrado de juegos. Genera un informe organizado y estima qué títulos podrían ser adecuados mediante reglas de comparación.","aboutHardwareTitle":"Análisis del hardware","aboutHardwareText":"Recopila datos como el procesador, la memoria RAM, la tarjeta gráfica, la memoria de vídeo, la versión de Windows, las unidades de almacenamiento y la resolución disponible.","aboutGamesTitle":"Compatibilidad de juegos","aboutGamesText":"Compara el perfil del PC con los requisitos guardados en el catálogo local, agrupa los juegos por compatibilidad probable y sugiere ajustes cuando hay datos suficientes.","aboutReportTitle":"Informe organizado","aboutReportText":"Crea un resumen legible del hardware y de los juegos compatibles. Puedes copiarlo, guardarlo o exportarlo como CSV.","aboutAiTitle":"Interpretación con IA","aboutAiText":"Copia el informe y abre el servicio de IA que prefieras para pedir explicaciones o ideas de juegos. Tú decides qué pegas y envías; la página no lo envía automáticamente.","aboutWorkflowTitle":"Proceso","aboutWorkflowText":"Análisis local → comparación con el catálogo → generación del informe → revisión o envío manual.","aboutLimitsTitle":"Límites de las estimaciones","aboutLimitsText":"Los resultados son orientativos, no mediciones reales de benchmark. El rendimiento depende también de los controladores, ajustes, resolución, actualizaciones y refrigeración."},"ru":{"name":"MOHA PC AI ANALYZER","tag":"УЛЬТИМАТИВНАЯ ВЕРСИЯ · АНАЛИЗ ОБОРУДОВАНИЯ · СОВМЕСТИМОСТЬ ИГР · ИИ","intro":"Проверьте оборудование компьютера, узнайте, какие игры могут работать на нём, и скопируйте отчёт в предпочитаемый ИИ-ассистент.","copy":"Скопировать весь код","copied":"Код скопирован!","codeTitle":"Полный код PowerShell","stepsTitle":"Как запустить","steps":["Откройте страницу MOHA на компьютере с Windows.","Нажмите «Скопировать весь код».","Откройте меню «Пуск», найдите Windows PowerShell и запустите его.","Вставьте код в PowerShell сочетанием Ctrl + V.","Нажмите Enter и дождитесь окна MOHA PC AI ANALYZER.","Нажмите SCAN MY PC, чтобы проверить компьютер."],"warning":"Безопасность: не запускайте код из неизвестных источников. Сначала проверьте его содержимое. Скрипт локально считывает сведения об оборудовании и позволяет скопировать отчёт на сайты ИИ; автоматически он отчёт не отправляет.","note":"Значения FPS являются приблизительными оценками, а не результатами реальных тестов. Совместимость также зависит от драйверов, версии игры и настроек.","language":"Язык","aboutKicker":"О ПРОЕКТЕ","aboutTitle":"Как работает MOHA","aboutLead":"Практический инструмент, который анализирует характеристики компьютера и сравнивает их со встроенным каталогом игр. Он формирует структурированный отчёт и оценивает совместимость на основе набора правил.","aboutHardwareTitle":"Проверка оборудования","aboutHardwareText":"Собирает сведения о процессоре, оперативной памяти, видеокарте, видеопамяти, версии Windows, накопителях и доступном разрешении экрана.","aboutGamesTitle":"Совместимость игр","aboutGamesText":"Сравнивает конфигурацию ПК с требованиями из локального каталога, группирует игры по предполагаемой совместимости и предлагает настройки, если данных достаточно.","aboutReportTitle":"Структурированный отчёт","aboutReportText":"Создаёт понятную сводку оборудования и результатов подбора игр. Её можно скопировать, сохранить или экспортировать в CSV.","aboutAiTitle":"Помощь ИИ-сервисов","aboutAiText":"Скопируйте отчёт и откройте выбранный ИИ-сервис, чтобы получить дополнительные объяснения или идеи игр. Вы сами решаете, что вставлять и отправлять; страница не отправляет отчёт автоматически.","aboutWorkflowTitle":"Порядок работы","aboutWorkflowText":"Локальная проверка → сравнение с каталогом → создание отчёта → просмотр или ручная отправка.","aboutLimitsTitle":"Ограничения оценок","aboutLimitsText":"Результаты являются ориентировочными, а не реальными тестами производительности. На скорость влияют драйверы, настройки игры, разрешение, обновления и охлаждение."}};
+const langSelect = document.getElementById('lang');
+function renderLanguage(lang) {
+ const t = translations[lang] || translations.ar;
+ document.documentElement.lang = lang;
+ document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+ document.getElementById('brandName').textContent = t.name;
+ document.getElementById('tagline').textContent = t.tag;
+ document.getElementById('intro').textContent = t.intro;
+ document.getElementById('langLabel').textContent = t.language;
+ document.getElementById('stepsTitle').textContent = t.stepsTitle;
+ document.getElementById('steps').innerHTML = t.steps.map(x => `<li>${x}</li>`).join('');
+ document.getElementById('aboutKicker').textContent = t.aboutKicker;
+ document.getElementById('aboutTitle').textContent = t.aboutTitle;
+ document.getElementById('aboutLead').textContent = t.aboutLead;
+ document.getElementById('aboutHardwareTitle').textContent = t.aboutHardwareTitle;
+ document.getElementById('aboutHardwareText').textContent = t.aboutHardwareText;
+ document.getElementById('aboutGamesTitle').textContent = t.aboutGamesTitle;
+ document.getElementById('aboutGamesText').textContent = t.aboutGamesText;
+ document.getElementById('aboutReportTitle').textContent = t.aboutReportTitle;
+ document.getElementById('aboutReportText').textContent = t.aboutReportText;
+ document.getElementById('aboutAiTitle').textContent = t.aboutAiTitle;
+ document.getElementById('aboutAiText').textContent = t.aboutAiText;
+ document.getElementById('aboutWorkflowTitle').textContent = t.aboutWorkflowTitle;
+ document.getElementById('aboutWorkflowText').textContent = t.aboutWorkflowText;
+ document.getElementById('aboutLimitsTitle').textContent = t.aboutLimitsTitle;
+ document.getElementById('aboutLimitsText').textContent = t.aboutLimitsText;
+
+ document.getElementById('note').textContent = t.note;
+ document.getElementById('codeTitle').textContent = t.codeTitle;
+ document.getElementById('copyText').textContent = t.copy;
+ document.getElementById('pasteHint').textContent = ({
+   ar: 'بعد النسخ، انتقل إلى نافذة PowerShell والصق باستخدام Ctrl + V ثم اضغط Enter.',
+   en: 'After copying, switch to PowerShell, paste with Ctrl + V, then press Enter.',
+   fr: 'Après la copie, passez à PowerShell, collez avec Ctrl + V puis appuyez sur Entrée.',
+   pt: 'Depois de copiar, vá para o PowerShell, cole com Ctrl + V e pressione Enter.',
+   es: 'Después de copiar, cambia a PowerShell, pega con Ctrl + V y pulsa Enter.',
+   ru: 'После копирования перейдите в PowerShell, вставьте код сочетанием Ctrl + V и нажмите Enter.'
+})[lang];
+}
+langSelect.addEventListener('change', e => renderLanguage(e.target.value));
+document.getElementById('copyBtn').addEventListener('click', async () => {
+ const text = document.getElementById('code').textContent;
+ const btn = document.getElementById('copyText');
+ try {
+  await navigator.clipboard.writeText(text);
+  const lang = langSelect.value;
+  btn.textContent = translations[lang].copied;
+  setTimeout(() => btn.textContent = translations[lang].copy, 2200);
+ } catch (e) {
+  const range = document.createRange();
+  range.selectNodeContents(document.getElementById('code'));
+  const sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(range);
+  btn.textContent = ({ar:'تم تحديد الكود — انسخه يدوياً',en:'Code selected — copy manually',fr:'Code sélectionné — copiez-le manuellement',pt:'Código selecionado — copie manualmente',es:'Código seleccionado — cópialo manualmente',ru:'Код выделен — скопируйте его вручную'})[langSelect.value];
+ }
+});
+document.getElementById('selectBtn').addEventListener('click', () => {
+ const range = document.createRange();
+ range.selectNodeContents(document.getElementById('code'));
+ const sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(range);
+});
+document.getElementById('lineCount').textContent = document.getElementById('code').textContent.split('\n').length + ' lines';
+renderLanguage('ar');
+</script>
+
+<div class="moha-instagram-wrap" style="display:flex;justify-content:center;margin:26px auto 18px;padding:0 12px">
+  <a class="moha-instagram-link" href="https://www.instagram.com/m0hmed.hmd/" target="_blank" rel="noopener noreferrer" aria-label="Instagram: m0hmed.hmd">
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="1.8"/>
+      <circle cx="12" cy="12" r="4.1" stroke="currentColor" stroke-width="1.8"/>
+      <circle cx="17.6" cy="6.6" r="1.15" fill="currentColor"/>
+    </svg>
+    <span>تابعني على Instagram</span>
+  </a>
+</div>
+
+</body>
+</html>
